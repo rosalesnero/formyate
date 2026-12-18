@@ -1,0 +1,514 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ate | Happy 18th Birthday</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at center,
+    #30201d, #100b0a 60%, #030303);
+  color: #f8d9d9;
+  font-family: Georgia, serif;
+  overflow-x: hidden;
+}
+
+.scene {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 12px 45px;
+  position: relative;
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: 10px;
+  opacity: 0;
+  animation: fade 2s 1s forwards;
+}
+
+.heading h1 {
+  font-size: clamp(23px, 6vw, 35px);
+  letter-spacing: 3px;
+  text-shadow: 0 0 20px #e58b9d;
+}
+
+.heading p {
+  font-size: 13px;
+  letter-spacing: 3px;
+  margin-top: 10px;
+  color: #e5b6ad;
+}
+
+.bouquet {
+  width: min(100%, 500px);
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 15px 25px #0009);
+  animation: entrance 2s ease forwards;
+}
+
+.flower {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  opacity: 0;
+  animation: bloom 1.7s cubic-bezier(.2,1.3,.4,1) forwards;
+}
+
+.flower:nth-of-type(1) {animation-delay:.5s}
+.flower:nth-of-type(2) {animation-delay:.8s}
+.flower:nth-of-type(3) {animation-delay:1.1s}
+.flower:nth-of-type(4) {animation-delay:1.4s}
+.flower:nth-of-type(5) {animation-delay:1.7s}
+.flower:nth-of-type(6) {animation-delay:2s}
+.flower:nth-of-type(7) {animation-delay:2.3s}
+.flower:nth-of-type(8) {animation-delay:2.6s}
+.flower:nth-of-type(9) {animation-delay:2.9s}
+
+.leaves {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: sway 4s ease-in-out infinite alternate;
+}
+
+.wrapper {
+  opacity: 0;
+  animation: fade 2s 1.5s forwards;
+}
+
+.ribbon {
+  opacity: 0;
+  animation: fade 1.5s 2.8s forwards;
+}
+
+.button {
+  margin-top: 5px;
+  padding: 14px 28px;
+  border-radius: 30px;
+  border: 1px solid #eab3bd;
+  background: linear-gradient(135deg,#d995a0,#a95870);
+  color: white;
+  font-family: Georgia, serif;
+  letter-spacing: 1px;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 0 25px #d995a044;
+  transition: .4s;
+}
+
+.button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 35px #e8a5b8;
+}
+
+.subtitle {
+  margin-top: 15px;
+  color: #d6b2a7;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+/* LETTER MODAL */
+.letter {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: #080403eF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  opacity: 0;
+  visibility: hidden;
+  transition: .6s ease;
+}
+
+.letter.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.paper {
+  width: min(100%, 430px);
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 32px 26px;
+  background: linear-gradient(140deg,#fff5e7,#f1dfca);
+  color: #604536;
+  border: 1px solid #d4b995;
+  box-shadow: 0 15px 60px #000b;
+  transform: translateY(50px) scale(.9);
+  transition: .7s cubic-bezier(.2,1,.3,1);
+}
+
+.letter.show .paper {
+  transform: translateY(0) scale(1);
+}
+
+.paper .heart {
+  text-align: center;
+  font-size: 30px;
+  color: #c77f8e;
+  margin-bottom: 12px;
+}
+
+.paper h2 {
+  text-align: center;
+  color: #b66b7b;
+  font-size: 23px;
+  margin-bottom: 24px;
+}
+
+.paper p {
+  font-size: 14px;
+  line-height: 1.9;
+  margin-bottom: 14px;
+}
+
+.close {
+  display: block;
+  margin: 25px auto 0;
+  padding: 11px 24px;
+  border: none;
+  border-radius: 25px;
+  color: white;
+  background: #c77f8e;
+  cursor: pointer;
+  font-family: Georgia, serif;
+}
+
+/* FLOATING SPARKLES */
+.sparkle {
+  position: fixed;
+  width: 4px;
+  height: 4px;
+  background: #ffe4d6;
+  border-radius: 50%;
+  box-shadow: 0 0 12px 3px #efa9ba;
+  animation: glitter 3s infinite ease-in-out;
+  pointer-events: none;
+}
+
+@keyframes entrance {
+  from {opacity:0;transform:translateY(70px) scale(.75)}
+  to {opacity:1;transform:translateY(0) scale(1)}
+}
+
+@keyframes bloom {
+  0% {opacity:0;transform:scale(.1) rotate(-15deg)}
+  70% {opacity:1;transform:scale(1.1) rotate(4deg)}
+  100% {opacity:1;transform:scale(1) rotate(0)}
+}
+
+@keyframes sway {
+  from {transform:rotate(-1.5deg)}
+  to {transform:rotate(1.5deg)}
+}
+
+@keyframes fade {
+  to {opacity:1}
+}
+
+@keyframes glitter {
+  0%,100% {opacity:0;transform:translateY(15px) scale(.3)}
+  50% {opacity:1;transform:translateY(-20px) scale(1.6)}
+}
+
+@media(max-height:750px) {
+  .bouquet {width:min(85vw,390px)}
+  .heading {margin-top:10px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+
+  <div class="heading">
+    <h1>Happy 18th Birthday, Ate!</h1>
+    <p>A LITTLE GIFT FOR YOU ♡</p>
+  </div>
+
+  <!-- SPARKLES -->
+  <div class="sparkle" style="top:15%;left:12%"></div>
+  <div class="sparkle" style="top:28%;left:85%;animation-delay:1s"></div>
+  <div class="sparkle" style="top:65%;left:9%;animation-delay:2s"></div>
+  <div class="sparkle" style="top:72%;left:90%;animation-delay:.5s"></div>
+  <div class="sparkle" style="top:42%;left:95%;animation-delay:1.5s"></div>
+  <div class="sparkle" style="top:18%;left:65%;animation-delay:2.2s"></div>
+  <div class="sparkle" style="top:80%;left:30%;animation-delay:1.8s"></div>
+
+  <!-- BOUQUET -->
+  <svg class="bouquet" viewBox="0 0 600 760"
+       xmlns="http://www.w3.org/2000/svg">
+
+    <defs>
+      <linearGradient id="petal" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ffe4df"/>
+        <stop offset="30%" stop-color="#f5b0ba"/>
+        <stop offset="65%" stop-color="#df788f"/>
+        <stop offset="100%" stop-color="#9c405c"/>
+      </linearGradient>
+
+      <linearGradient id="light" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#fff0e8"/>
+        <stop offset="50%" stop-color="#f7b5c0"/>
+        <stop offset="100%" stop-color="#c85d79"/>
+      </linearGradient>
+
+      <linearGradient id="dark" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#f5c0c6"/>
+        <stop offset="60%" stop-color="#d36d83"/>
+        <stop offset="100%" stop-color="#85324e"/>
+      </linearGradient>
+
+      <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#a4b67c"/>
+        <stop offset="50%" stop-color="#526d43"/>
+        <stop offset="100%" stop-color="#1b3020"/>
+      </linearGradient>
+
+      <linearGradient id="paperColor" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#fff1d9"/>
+        <stop offset="45%" stop-color="#ddc5a2"/>
+        <stop offset="100%" stop-color="#796047"/>
+      </linearGradient>
+
+      <linearGradient id="ribbonColor" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ffd9dc"/>
+        <stop offset="50%" stop-color="#d57f91"/>
+        <stop offset="100%" stop-color="#a94e67"/>
+      </linearGradient>
+
+      <g id="tulip">
+        <path d="M-36 0
+          C-50 -30 -43 -69 -25 -91
+          Q-12 -70 0 -102
+          Q15 -75 36 -94
+          C53 -61 47 -23 34 1
+          Q0 20 -36 0Z" fill="url(#dark)"/>
+
+        <path d="M-34 0
+          C-48 -30 -42 -65 -25 -91
+          Q-10 -61 -5 -10
+          Q-20 8 -34 0Z" fill="url(#light)"/>
+
+        <path d="M-25 0
+          Q-20 -69 0 -102
+          Q18 -64 10 3
+          Q-7 12 -25 0Z" fill="url(#petal)"/>
+
+        <path d="M5 2
+          Q15 -60 36 -94
+          Q53 -58 34 1
+          Q17 12 5 2Z" fill="url(#light)"/>
+
+        <path d="M-24 -12 Q-25 -55 -24 -79
+          M0 -10 Q5 -55 0 -88
+          M22 -10 Q34 -55 35 -78"
+          fill="none" stroke="#fff0e8"
+          stroke-width="3" opacity=".5"/>
+
+        <path d="M-35 0 Q0 13 34 1"
+          fill="none" stroke="#a44762"
+          stroke-width="2" opacity=".4"/>
+      </g>
+    </defs>
+
+    <!-- STEMS -->
+    <g class="leaves" fill="none"
+       stroke="#425a34" stroke-width="8"
+       stroke-linecap="round">
+      <path d="M300 280 Q300 430 300 575"/>
+      <path d="M215 290 Q250 430 290 575"/>
+      <path d="M385 280 Q350 430 310 575"/>
+      <path d="M145 330 Q230 450 285 575"/>
+      <path d="M455 330 Q370 450 315 575"/>
+      <path d="M255 230 Q275 420 295 575"/>
+      <path d="M345 230 Q325 420 305 575"/>
+      <path d="M190 250 Q245 430 290 575"/>
+      <path d="M410 250 Q355 430 310 575"/>
+    </g>
+
+    <!-- LEAVES -->
+    <g class="leaves" fill="url(#leaf)">
+      <path d="M290 510 Q165 415 170 330 Q260 380 290 510Z"/>
+      <path d="M310 515 Q420 400 450 315 Q450 440 310 515Z"/>
+      <path d="M275 485 Q160 470 125 390 Q235 405 275 485Z"/>
+      <path d="M320 490 Q435 445 475 365 Q450 480 320 490Z"/>
+      <path d="M295 540 Q210 485 205 420 Q285 470 295 540Z"/>
+      <path d="M310 540 Q380 475 405 420 Q405 500 310 540Z"/>
+      <path d="M250 450 Q165 385 185 305 Q245 370 250 450Z"/>
+      <path d="M350 450 Q430 380 425 300 Q365 365 350 450Z"/>
+    </g>
+
+    <!-- FLOWERS -->
+    <g class="flower">
+      <use href="#tulip" transform="translate(150 270) rotate(-25) scale(1.05)"/>
+    </g>
+    <g class="flower">
+      <use href="#tulip" transform="translate(205 205) rotate(-15) scale(1.12)"/>
+    </g>
+    <g class="flower">
+      <use href="#tulip" transform="translate(270 155) rotate(-5) scale(1.12)"/>
+    </g>
+    <g class="flower">
+      <use href="#tulip" transform="translate(345 135) scale(1.2)"/>
+    </g>
+    <g class="flower">
+      <use href="#tulip" transform="translate(420 200) rotate(15) scale(1.12)"/>
+    </g>
+    <g class="flower">
+      <use href="#tulip" transform="translate(475 270) rotate(25) scale(1.05)"/>
+    </g>
+    <g class="flower">
+      <use href="#tulip" transform="translate(225 315) rotate(-10) scale(1.05)"/>
+    </g>
+    <g class="flower">
+      <use href="#tulip" transform="translate(375 310) rotate(10) scale(1.08)"/>
+    </g>
+    <g class="flower">
+      <use href="#tulip" transform="translate(300 285) scale(1.1)"/>
+    </g>
+
+    <!-- WRAPPER -->
+    <g class="wrapper">
+      <path d="M75 320 L525 320 L375 620 L225 620Z"
+            fill="url(#paperColor)" stroke="#e6d1b0"
+            stroke-width="5"/>
+
+      <path d="M75 320 L300 570 L225 620Z"
+            fill="#e7d4b5" opacity=".7"/>
+
+      <path d="M525 320 L300 570 L375 620Z"
+            fill="#74563c" opacity=".5"/>
+
+      <path d="M115 330 L300 570 L485 330"
+            fill="none" stroke="#fff0d9"
+            stroke-width="7" opacity=".75"/>
+
+      <path d="M150 340 L300 565 L450 340"
+            fill="none" stroke="#a88b67"
+            stroke-width="3" opacity=".6"/>
+
+      <path d="M75 320 Q300 350 525 320"
+            fill="none" stroke="#fff0d9"
+            stroke-width="4"/>
+    </g>
+
+    <!-- RIBBON -->
+    <g class="ribbon">
+      <path d="M300 580
+        C235 530 185 570 230 625
+        C255 645 285 605 300 592Z"
+        fill="url(#ribbonColor)" stroke="#f3c0c7"
+        stroke-width="3"/>
+
+      <path d="M300 580
+        C365 530 415 570 370 625
+        C345 645 315 605 300 592Z"
+        fill="url(#ribbonColor)" stroke="#f3c0c7"
+        stroke-width="3"/>
+
+      <path d="M285 588 L270 690
+        Q300 710 330 690 L315 588Z"
+        fill="url(#ribbonColor)"
+        stroke="#f3c0c7" stroke-width="3"/>
+
+      <ellipse cx="300" cy="585" rx="20" ry="16"
+        fill="#f5b5c1" stroke="#a94e67" stroke-width="2"/>
+
+      <path d="M295 585 L300 684"
+        stroke="#fff0e8" stroke-width="3"
+        opacity=".5" fill="none"/>
+    </g>
+
+  </svg>
+
+  <button class="button" onclick="openLetter()">
+    Open Your Letter ♡
+  </button>
+
+  <p class="subtitle">MADE WITH LOVE, JUST FOR YOU</p>
+
+</div>
+
+<!-- BIRTHDAY LETTER -->
+<div class="letter" id="birthdayLetter">
+  <div class="paper">
+
+    <div class="heart">♡</div>
+
+    <h2>Happy 18th Birthday, Ate!</h2>
+
+    <p><b>To my dearest Ate,</b></p>
+
+    <p>
+      Happy 18th Birthday, Ate! I hope you enjoy
+      your special day because you truly deserve
+      all the happiness in the world.
+    </p>
+
+    <p>
+      Thank you for being my ate. I may not always
+      say it, but I'm grateful to have you in my
+      life. I wish you more blessings, success,
+      genuine happiness, and courage as you enter
+      this new chapter.
+    </p>
+
+    <p>
+      Always remember na nandito lang ako,
+      cheering for you and wishing you nothing
+      but the best.
+    </p>
+
+    <p>
+      Enjoy your day, Ate! Love you always! ♡
+    </p>
+
+    <p style="text-align:right">
+      With love,<br>
+      Your niknik💗
+    </p>
+
+    <button class="close" onclick="closeLetter()">
+      Close Letter
+    </button>
+
+  </div>
+</div>
+
+<script>
+function openLetter() {
+  document.getElementById("birthdayLetter")
+    .classList.add("show");
+}
+
+function closeLetter() {
+  document.getElementById("birthdayLetter")
+    .classList.remove("show");
+}
+
+// Close when clicking outside the paper
+document.getElementById("birthdayLetter")
+.addEventListener("click", function(e) {
+  if (e.target === this) closeLetter();
+});
+</script>
+
+</body>
+</html>
